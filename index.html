@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Tasy — Administração do Sistema (10 Questões)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f0f4f8; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 30px; }
+        h1 { text-align: center; color: #0b3d5f; margin-bottom: 30px; font-size: 22px; }
+        .questao { border: 1px solid #d0dce8; border-radius: 10px; padding: 20px; margin-bottom: 25px; background: #f8fbfd; }
+        .enunciado { font-size: 16px; font-weight: bold; color: #1a3b54; margin-bottom: 15px; line-height: 1.5; }
+        .alternativa { display: block; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #b8c9d9; cursor: pointer; transition: 0.2s; font-size: 15px; }
+        .alternativa:hover { background: #e8f1f8; }
+        .resposta { margin-top: 12px; padding: 12px; border-radius: 6px; display: none; font-size: 14px; }
+        .resposta-correta { background: #e6f9e9; border: 2px solid #28a745; color: #155724; }
+        .resposta-errada { background: #fdeeee; border: 2px solid #dc3545; color: #721c24; }
+        .explicacao { margin-top: 8px; font-size: 14px; color: #333; line-height: 1.5; }
+        
+        /* PAINEL DE RESULTADO */
+        .painel-pontos { 
+            background: #eaf4fc; border-left: 5px solid #0066cc; padding: 25px; margin-top: 30px; 
+            border-radius: 8px; display: none;
+        }
+        .pontuacao { font-size: 30px; font-weight: bold; margin: 10px 0; }
+        .aprovado { color: #28a745; }
+        .estudar-mais { color: #dc3545; }
+        .regular { color: #f59e0b; }
+        .barra-progresso { 
+            height: 14px; background: #e0e0e0; border-radius: 7px; margin: 15px 0; overflow: hidden; 
+        }
+        .barra-preenchida { 
+            height: 100%; border-radius: 7px; width: 0%; transition: width 0.6s ease; 
+        }
+        .btn-reiniciar { 
+            background: #0066cc; color: white; border: none; padding: 12px 20px; border-radius: 6px; 
+            cursor: pointer; font-size: 15px; margin-top: 15px; 
+        }
+        .btn-reiniciar:hover { background: #0052a3; }
+        .respondida { pointer-events: none; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📋 Quiz — Tasy EMR | Administração do Sistema</h1>
+
+    <!-- QUESTÃO 1 -->
+    <div class="questao" id="q1">
+        <p class="enunciado">1. Na função Administração do Sistema, aba Parâmetros em Armazenamento de Arquivos, estão listados todos os repositórios disponíveis no Tasy EMR. Dois desses repositórios exigem obrigatoriamente a configuração de um local de armazenamento para o correto funcionamento do sistema. Quais são eles?</p>
+        <label class="alternativa" onclick="mostrarResposta(1, 'c', this)">a) TEM e BATCH_ACCOUNT</label>
+        <label class="alternativa" onclick="mostrarResposta(1, 'b', this)">b) DEFAULT e CHECKLIST</label>
+        <label class="alternativa" onclick="mostrarResposta(1, 'c', this)">c) DEFAULT e TEMP</label>
+        <label class="alternativa" onclick="mostrarResposta(1, 'd', this)">d) DEFAULT e COBRANCA_ANEXO</label>
+        <div id="resp1" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa C</strong>
+            <p class="explicacao"><strong>Explicação:</strong> Os repositórios <strong>DEFAULT</strong> (padrão geral) e <strong>TEMP</strong> (arquivos temporários) são os únicos obrigatórios e devem ser configurados para o sistema funcionar.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 2 -->
+    <div class="questao" id="q2">
+        <p class="enunciado">2. O Tasy conta com o recurso Infobutton, que fornece informações adicionais sobre campos. Qual é a principal utilidade desse recurso?</p>
+        <label class="alternativa" onclick="mostrarResposta(2, 'a', this)">a) Fornecer detalhes adicionais que auxiliam no preenchimento do campo, além de exibir informações técnicas como descrição da tabela e atributo.</label>
+        <label class="alternativa" onclick="mostrarResposta(2, 'b', this)">b) Fornecer informações de parâmetros.</label>
+        <label class="alternativa" onclick="mostrarResposta(2, 'c', this)">c) Fornecer detalhes de localidade do usuário, como calendário e idioma padrão.</label>
+        <label class="alternativa" onclick="mostrarResposta(2, 'd', this)">d) Fornecer informações de regras de utilização.</label>
+        <div id="resp2" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa A</strong>
+            <p class="explicacao"><strong>Explicação:</strong> O <strong>Infobutton</strong> mostra a descrição do campo, tabela e atributo — ajuda a entender o que preencher e o significado técnico.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 3 -->
+    <div class="questao" id="q3">
+        <p class="enunciado">3. Ao acessar o Tasy EMR, através de qual recurso o usuário tem acesso às funções necessárias para realizar suas atividades diárias?</p>
+        <label class="alternativa" onclick="mostrarResposta(3, 'a', this)">a) Setor</label>
+        <label class="alternativa" onclick="mostrarResposta(3, 'b', this)">b) Perfis</label>
+        <label class="alternativa" onclick="mostrarResposta(3, 'c', this)">c) Estabelecimento</label>
+        <label class="alternativa" onclick="mostrarResposta(3, 'd', this)">d) Empresa</label>
+        <div id="resp3" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa B</strong>
+            <p class="explicacao"><strong>Explicação:</strong> O <strong>Perfil</strong> é o que define o conjunto de funções e telas que o usuário pode acessar. Setor, Estabelecimento e Empresa são apenas vínculos organizacionais.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 4 -->
+    <div class="questao" id="q4">
+        <p class="enunciado">4. A configuração de valores máximos e mínimos para Sinais Vitais, que podem gerar alertas ou bloqueios durante o registro, é realizada através de qual funcionalidade no Tasy?</p>
+        <label class="alternativa" onclick="mostrarResposta(4, 'a', this)">a) Administração do Sistema → Parâmetros Assistenciais → Itens ProntoAtendimento</label>
+        <label class="alternativa" onclick="mostrarResposta(4, 'b', this)">b) Administração do Sistema → Parâmetros Assistenciais → Itens PEPO</label>
+        <label class="alternativa" onclick="mostrarResposta(4, 'c', this)">c) Administração do Sistema → Parâmetros Assistenciais → Sinais Vitais</label>
+        <label class="alternativa" onclick="mostrarResposta(4, 'd', this)">d) Administração do Sistema → Parâmetros Assistenciais → Abas do ProntoAtendimento</label>
+        <div id="resp4" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa B</strong>
+            <p class="explicacao"><strong>Explicação:</strong> Os limites de Sinais Vitais que disparam alertas são configurados em <strong>Itens PEPO</strong>, onde se definem valores de referência para cada sinal vital.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 5 → CORRIGIDA -->
+    <div class="questao" id="q5">
+        <p class="enunciado">5. Para o correto armazenamento dos arquivos anexados no sistema, é necessária a configuração dos repositórios. Essa configuração pode ser realizada em dois locais. Em qual deles é possível definir uma regra por Tabela e Atributo?</p>
+        <label class="alternativa" onclick="mostrarResposta(5, 'a', this)">a) Administração do Sistema → Parâmetros → Armazenamento de Arquivos</label>
+        <label class="alternativa" onclick="mostrarResposta(5, 'b', this)">b) Administração do Sistema → Parâmetros → Computadores</label>
+        <label class="alternativa" onclick="mostrarResposta(5, 'c', this)">c) Administração do Sistema → Parâmetros → Regras</label>
+        <label class="alternativa" onclick="mostrarResposta(5, 'd', this)">d) Administração do Sistema → Parâmetros → Repositório de Arquivos</label>
+        <div id="resp5" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa D</strong>
+            <p class="explicacao"><strong>Explicação:</strong> Em <strong>Repositório de Arquivos</strong> se criam regras ESPECÍFICAS por Tabela e Atributo. Já em Armazenamento de Arquivos (A) se define apenas configuração geral/padrão.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 6 -->
+    <div class="questao" id="q6">
+        <p class="enunciado">6. Marque a opção correta relacionada à opção Conversão Meio Externo na Administração do sistema.</p>
+        <label class="alternativa" onclick="mostrarResposta(6, 'a', this)">a) Permite atualizar a base de dados para a versão mais recente do sistema Tasy.</label>
+        <label class="alternativa" onclick="mostrarResposta(6, 'b', this)">b) Permite consultar os logs das ações realizadas nas funções do sistema Tasy.</label>
+        <label class="alternativa" onclick="mostrarResposta(6, 'c', this)">c) É possível configurar informações que serão utilizadas para troca de dados entre aplicações, ou seja, entre o Tasy e sistemas externos.</label>
+        <label class="alternativa" onclick="mostrarResposta(6, 'd', this)">d) Permite a configuração de repositórios de arquivos.</label>
+        <div id="resp6" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa C</strong>
+            <p class="explicacao"><strong>Explicação:</strong> O Meio Externo serve para configurar a <strong>troca de dados entre o Tasy e outros sistemas</strong> (integração).</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 7 -->
+    <div class="questao" id="q7">
+        <p class="enunciado">7. Os itens do prontuário que o usuário visualiza na função Prontuário Eletrônico do Paciente — PEP são configurados através de qual caminho?</p>
+        <label class="alternativa" onclick="mostrarResposta(7, 'a', this)">a) Administração do Sistema → Configurações de utilização</label>
+        <label class="alternativa" onclick="mostrarResposta(7, 'b', this)">b) Administração do Sistema → Perfis → Itens Prontuário</label>
+        <label class="alternativa" onclick="mostrarResposta(7, 'c', this)">c) Administração do Sistema → Parâmetros Assistenciais</label>
+        <label class="alternativa" onclick="mostrarResposta(7, 'd', this)">d) Administração do Sistema → Parâmetros</label>
+        <div id="resp7" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa B</strong>
+            <p class="explicacao"><strong>Explicação:</strong> A visualização de itens no Prontuário Eletrônico é definida <strong>por Perfil</strong>, em Perfis → Itens Prontuário. Cada cargo pode ver itens diferentes.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 8 → CORRIGIDA -->
+    <div class="questao" id="q8">
+        <p class="enunciado">8. Marque as opções corretas relacionadas às ações que podemos executar na aba Aplicação existente no recurso Administração do Sistema.</p>
+        <label class="alternativa" onclick="mostrarResposta(8, 'a', this)">a) Alterar a senha do usuário.</label>
+        <label class="alternativa" onclick="mostrarResposta(8, 'b', this)">b) Atualizar o número da versão.</label>
+        <label class="alternativa" onclick="mostrarResposta(8, 'c', this)">c) Atualizar a senha do usuário.</label>
+        <label class="alternativa" onclick="mostrarResposta(8, 'd', this)">d) Gerenciar os perfis.</label>
+        <div id="resp8" class="resposta resposta-correta">
+            ✅ <strong>Respostas Corretas: Alternativas A, B e C</strong>
+            <p class="explicacao"><strong>Explicação:</strong> A aba Aplicação serve para: <strong>alterar senha, atualizar versão e atualizar senha do usuário</strong>. Gerenciar perfis (D) fica em outro menu, NÃO na aba Aplicação.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 9 -->
+    <div class="questao" id="q9">
+        <p class="enunciado">9. Onde pode ser configurado, caso desejado, que um campo de determinada função não fique visível ou que seja definido como de preenchimento obrigatório?</p>
+        <label class="alternativa" onclick="mostrarResposta(9, 'a', this)">a) Administração do Sistema → Parâmetros Função</label>
+        <label class="alternativa" onclick="mostrarResposta(9, 'b', this)">b) Administração do Sistema → Configuração de Utilização → Atributos</label>
+        <label class="alternativa" onclick="mostrarResposta(9, 'c', this)">c) Administração do Sistema → Permissões</label>
+        <label class="alternativa" onclick="mostrarResposta(9, 'd', this)">d) Administração do Sistema → Parâmetros</label>
+        <div id="resp9" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa B</strong>
+            <p class="explicacao"><strong>Explicação:</strong> Em <strong>Atributos</strong> se define visibilidade e obrigatoriedade de campos por função. Parâmetros Função (A) define regras de permissão, não obrigatoriedade de campo.</p>
+        </div>
+    </div>
+
+    <!-- QUESTÃO 10 -->
+    <div class="questao" id="q10">
+        <p class="enunciado">10. Em qual local do sistema é possível configurar permissões relacionadas a dados sensíveis, como: visualizar informações sensíveis dos pacientes, acessar dados que identificam a pessoa, excluir informações do paciente ou aprovar exclusões de dados.</p>
+        <label class="alternativa" onclick="mostrarResposta(10, 'a', this)">a) Em Administração do Sistema → Usuário</label>
+        <label class="alternativa" onclick="mostrarResposta(10, 'b', this)">b) Em Administração do Sistema → Perfil</label>
+        <label class="alternativa" onclick="mostrarResposta(10, 'c', this)">c) Em Administração do Sistema → Parâmetros Função</label>
+        <label class="alternativa" onclick="mostrarResposta(10, 'd', this)">d) Em Administração do Sistema → Parâmetros</label>
+        <div id="resp10" class="resposta resposta-correta">
+            ✅ <strong>Resposta Correta: Alternativa C</strong>
+            <p class="explicacao"><strong>Explicação:</strong> Restrições especiais (dados sensíveis, exclusão, aprovação) são configuradas em <strong>Parâmetros Função</strong>, vinculadas ao cargo/perfil.</p>
+        </div>
+    </div>
+
+    <!-- 📊 RESULTADO FINAL -->
+    <div class="painel-pontos" id="painelResultado">
+        <h2>📊 Resultado Final</h2>
+        <div class="pontuacao">Nota: <span id="nota">0</span>/10</div>
+        <div class="barra-progresso">
+            <div class="barra-preenchida" id="barra"></div>
+        </div>
+        <p id="mensagemFinal"></p>
+        <button class="btn-reiniciar" onclick="location.reload()">🔄 Reiniciar Quiz</button>
+    </div>
+
+</div>
+
+<script>
+let acertos = 0;
+let totalQuestoes = 10;
+let respondidas = 0;
+
+// GABARITO OFICIAL
+const gabarito = {
+    1: 'c',
+    2: 'a',
+    3: 'b',
+    4: 'b',
+    5: 'd',
+    6: 'c',
+    7: 'b',
+    8: 'a', // A, B e C estão corretas; A é a primeira correta
+    9: 'b',
+    10: 'c'
+};
+
+function mostrarResposta(num, letraCorreta, elementoClicado) {
+    const questaoDiv = document.getElementById('q' + num);
+    questaoDiv.classList.add('respondida');
+    
+    // Desabilita cliques
+    const labels = questaoDiv.querySelectorAll('.alternativa');
+    labels.forEach(l => l.style.pointerEvents = 'none');
+
+    const respDiv = document.getElementById('resp' + num);
+    respDiv.style.display = 'block';
+
+    const escolhida = elementoClicado.textContent.trim().substring(0, 1).toLowerCase();
+
+    // Tratamento especial Q8 (múltiplas corretas)
+    let correta = false;
+    if (num === 8) {
+        correta = ['a','b','c'].includes(escolhida);
+    } else {
+        correta = (escolhida === letraCorreta);
+    }
+
+    if (correta) {
+        acertos++;
+        respDiv.className = 'resposta resposta-correta';
+    } else {
+        respDiv.innerHTML = '❌ Você escolheu a alternativa ' + escolhida.toUpperCase() + 
+        '. <br>✅ <strong>Resposta Correta: Alternativa ' + letraCorreta.toUpperCase() + '</strong>' + respDiv.querySelector('.explicacao').outerHTML;
+        respDiv.className = 'resposta resposta-errada';
+    }
+
+    respondidas++;
+
+    if (respondidas === totalQuestoes) {
+        setTimeout(mostrarResultadoFinal, 600);
+    }
+}
+
+function mostrarResultadoFinal() {
+    const painel = document.getElementById('painelResultado');
+    const notaEl = document.getElementById('nota');
+    const barra = document.getElementById('barra');
+    const msg = document.getElementById('mensagemFinal');
+
+    const porcentagem = Math.round((acertos / totalQuestoes) * 100);
+    notaEl.textContent = acertos;
+    barra.style.width = porcentagem + '%';
+
+    let classe, mensagem, corBarra;
+    if (acertos >= 7) {
+        classe = 'aprovado';
+        corBarra = '#28a745';
+        mensagem = '✅ <strong>Parabéns! Você está preparado(a)!</strong><br>Pode fazer a prova com confiança! Revise apenas os pontos que errou.';
+    } else if (acertos >= 5) {
+        classe = 'regular';
+        corBarra = '#f59e0b';
+        mensagem = '⚠️ <strong>Você está quase pronto(a)!</strong><br>Revise bem os temas que errou e refaça o quiz.';
+    } else {
+        classe = 'estudar-mais';
+        corBarra = '#dc3545';
+        mensagem = '❌ <strong>É recomendado estudar mais antes de tentar a certificação.</strong><br>Volte aos materiais e depois refaça o quiz.';
+    }
+
+    notaEl.className = 'pontuacao ' + classe;
+    barra.style.background = corBarra;
+    msg.innerHTML = mensagem;
+    painel.style.display = 'block';
+    painel.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
